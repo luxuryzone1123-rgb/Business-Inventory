@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a7f5a">
+    <meta name="description" content="My Business - Inventory & Profit/Loss Tracker for small businesses">
+    <title>My Business (میرا کاروبار)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">
+                <span class="english">My Business</span>
+                <span class="urdu">میرا کاروبار</span>
+            </h1>
+            <button id="langToggle" class="lang-toggle">اردو</button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="homeScreen" class="screen active">
+                <div class="dashboard">
+                    <!-- Main Summary Cards -->
+                    <div class="main-summary">
+                        <div class="main-summary-card revenue-card">
+                            <div class="main-card-header">
+                                <div class="main-card-icon">💰</div>
+                                <div class="main-card-title">
+                                    <span class="english">Total Sales</span>
+                                    <span class="urdu">کل فروخت</span>
+                                </div>
+                            </div>
+                            <div class="main-card-value" id="totalSales">Rs 0</div>
+                            <div class="main-card-subtitle">
+                                <span class="english">All time revenue</span>
+                                <span class="urdu">تمام وقت کی آمدنی</span>
+                            </div>
+                        </div>
+                        <div class="main-summary-card profit-card">
+                            <div class="main-card-header">
+                                <div class="main-card-icon">�</div>
+                                <div class="main-card-title">
+                                    <span class="english">Net Profit</span>
+                                    <span class="urdu">خالص منافع</span>
+                                </div>
+                            </div>
+                            <div class="main-card-value" id="netProfit">Rs 0</div>
+                            <div class="main-card-subtitle">
+                                <span class="english">Total earnings</span>
+                                <span class="urdu">کل آمدنی</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats Row -->
+                    <div class="quick-stats">
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-label">
+                                <span class="english">Products</span>
+                                <span class="urdu">مصنوعات</span>
+                            </div>
+                            <div class="quick-stat-value" id="stockCount">0</div>
+                        </div>
+                        <div class="quick-stat-divider"></div>
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-label">
+                                <span class="english">Items Sold</span>
+                                <span class="urdu">فروخت ہوئے</span>
+                            </div>
+                            <div class="quick-stat-value" id="itemsSoldTotal">0</div>
+                        </div>
+                        <div class="quick-stat-divider"></div>
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-label">
+                                <span class="english">Transactions</span>
+                                <span class="urdu">لین دین</span>
+                            </div>
+                            <div class="quick-stat-value" id="totalTransactions">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Low Stock Alerts -->
+                    <div class="alerts-section" id="lowStockAlerts">
+                        <h3 class="alerts-title">
+                            <span class="english">⚠️ Low Stock Alerts</span>
+                            <span class="urdu">⚠️ کم اسٹاک الرٹ</span>
+                        </h3>
+                        <div id="lowStockList" class="alerts-list">
+                            <p class="empty-state">
+                                <span class="english">All products well stocked</span>
+                                <span class="urdu">تمام مصنوعات اچھی طرح اسٹاک ہیں</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Product List (Quick View) -->
+                    <div class="home-product-list">
+                        <h3 class="section-title">
+                            <span class="english">📦 Products</span>
+                            <span class="urdu">📦 مصنوعات</span>
+                        </h3>
+                        <div id="homeProductList" class="home-products-container">
+                            <p class="empty-state">
+                                <span class="english">No products yet. Add your first product!</span>
+                                <span class="urdu">ابھی کوئی مصنوعات نہیں۔ اپنی پہلی مصنوعات شامل کریں!</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- AI Chatbot -->
+                    <div class="chatbot-container">
+                        <div class="chatbot-header">
+                            <div class="chatbot-avatar">🤖</div>
+                            <div class="chatbot-title">
+                                <span class="english">Business Assistant</span>
+                                <span class="urdu">کاروباری اسسٹنٹ</span>
+                            </div>
+                            <div class="chatbot-status online"></div>
+                        </div>
+                        <div class="chatbot-messages" id="chatMessages">
+                            <div class="chat-message bot">
+                                <div class="message-content">
+                                    <span class="english">Hello! I can help you with your business. Try asking:</span>
+                                    <span class="urdu">السلام علیکم! میں آپ کے کاروبار میں مدد کر سکتا ہوں۔ پوچھنے کی کوشش کریں:</span>
+                                    <ul class="quick-commands">
+                                        <li>
+                                            <button class="quick-cmd" data-cmd="show products">
+                                                <span class="english">Show all products</span>
+                                                <span class="urdu">تمام مصنوعات دکھائیں</span>
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button class="quick-cmd" data-cmd="daily sales">
+                                                <span class="english">Today's sales</span>
+                                                <span class="urdu">آج کی فروخت</span>
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button class="quick-cmd" data-cmd="low stock">
+                                                <span class="english">Low stock items</span>
+                                                <span class="urdu">کم اسٹاک آئٹمز</span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chatbot-input-area">
+                            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about your business...">
+                            <button id="sendChat" class="send-btn">➤</button>
+                        </div>
+                    </div>
+
+                    <!-- Daily Summary Section -->
+                    <div class="daily-summary-section">
+                        <div class="date-filter">
+                            <label for="datePicker">
+                                <span class="english">Select Date:</span>
+                                <span class="urdu">تاریخ منتخب کریں:</span>
+                            </label>
+                            <input type="date" id="datePicker" class="date-input">
+                            <button id="todayBtn" class="btn-today">
+                                <span class="english">Today</span>
+                                <span class="urdu">آج</span>
+                            </button>
+                        </div>
+                        
+                        <div class="daily-stats-cards">
+                            <div class="daily-stat-card">
+                                <div class="stat-icon">💵</div>
+                                <div class="stat-value" id="dailyRevenue">Rs 0</div>
+                                <div class="stat-label">
+                                    <span class="english">Revenue</span>
+                                    <span class="urdu">آمدنی</span>
+                                </div>
+                                <div class="stat-change" id="revenueChange"></div>
+                            </div>
+                            <div class="daily-stat-card">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-value" id="dailyProfit">Rs 0</div>
+                                <div class="stat-label">
+                                    <span class="english">Net Profit</span>
+                                    <span class="urdu">خالص منافع</span>
+                                </div>
+                                <div class="stat-change" id="profitChange"></div>
+                            </div>
+                            <div class="daily-stat-card">
+                                <div class="stat-icon">🛒</div>
+                                <div class="stat-value" id="dailyTransactions">0</div>
+                                <div class="stat-label">
+                                    <span class="english">Transactions</span>
+                                    <span class="urdu">لین دین</span>
+                                </div>
+                            </div>
+                            <div class="daily-stat-card">
+                                <div class="stat-icon">📦</div>
+                                <div class="stat-value" id="dailyItemsSold">0</div>
+                                <div class="stat-label">
+                                    <span class="english">Items Sold</span>
+                                    <span class="urdu">فروخت ہونے والے آئٹمز</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Sales History -->
+                    <div class="history-section">
+                        <h2 class="section-title">
+                            <span class="english" id="historyTitle">Today's Sales</span>
+                            <span class="urdu" id="historyTitleUrdu">آج کی فروخت</span>
+                        </h2>
+                        <div id="salesHistory" class="sales-list">
+                            <p class="empty-state">
+                                <span class="english">No sales today</span>
+                                <span class="urdu">آج کوئی فروخت نہیں</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Product Screen -->
+            <section id="addScreen" class="screen">
+                <div class="add-product-form">
+                    <h2 class="screen-title">
+                        <span class="english">Add New Product</span>
+                        <span class="urdu">نیا مصنوعات شامل کریں</span>
+                    </h2>
+                    
+                    <form id="productForm">
+                        <div class="form-group">
+                            <label>
+                                <span class="english">Product Name</span>
+                                <span class="urdu">مصنوعات کا نام</span>
+                            </label>
+                            <input type="text" id="productName" required placeholder="e.g., Rice">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <span class="english">Category</span>
+                                <span class="urdu">زمرہ</span>
+                            </label>
+                            <select id="productCategory" required>
+                                <option value="General">
+                                    <span class="english">General</span>
+                                    <span class="urdu">عام</span>
+                                </option>
+                                <option value="Clothing">
+                                    <span class="english">Clothing</span>
+                                    <span class="urdu">کپڑے</span>
+                                </option>
+                                <option value="Food">
+                                    <span class="english">Food</span>
+                                    <span class="urdu">کھانا</span>
+                                </option>
+                                <option value="Electronics">
+                                    <span class="english">Electronics</span>
+                                    <span class="urdu">الیکٹرونکس</span>
+                                </option>
+                                <option value="Home">
+                                    <span class="english">Home</span>
+                                    <span class="urdu">گھر</span>
+                                </option>
+                                <option value="Other">
+                                    <span class="english">Other</span>
+                                    <span class="urdu">دیگر</span>
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <span class="english">Buy Price (Rs)</span>
+                                    <span class="urdu">خرید قیمت (Rs)</span>
+                                </label>
+                                <input type="number" id="buyPrice" required min="0" step="0.01" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <span class="english">Sell Price (Rs)</span>
+                                    <span class="urdu">فروخت قیمت (Rs)</span>
+                                </label>
+                                <input type="number" id="sellPrice" required min="0" step="0.01" placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Margin Calculator -->
+                        <div id="marginCalculator" class="margin-calculator hidden">
+                            <div class="margin-result" id="marginResult">
+                                <span class="margin-label">
+                                    <span class="english">Profit per item:</span>
+                                    <span class="urdu">فی آئٹم منافع:</span>
+                                </span>
+                                <span class="margin-value" id="marginValue">Rs 0</span>
+                                <span class="margin-percent" id="marginPercent">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <span class="english">Quantity</span>
+                                <span class="urdu">مقدار</span>
+                            </label>
+                            <input type="number" id="quantity" required min="1" placeholder="0">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <span class="english">Add Product</span>
+                            <span class="urdu">مصنوعات شامل کریں</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Stock Screen -->
+            <section id="stockScreen" class="screen">
+                <div class="stock-view">
+                    <h2 class="screen-title">
+                        <span class="english">Inventory</span>
+                        <span class="urdu">انوینٹری</span>
+                    </h2>
+
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">
+                            <span class="english">All</span>
+                            <span class="urdu">سب</span>
+                        </button>
+                        <button class="filter-tab" data-filter="profit">
+                            <span class="english">Profit</span>
+                            <span class="urdu">منافع</span>
+                        </button>
+                        <button class="filter-tab" data-filter="loss">
+                            <span class="english">Loss</span>
+                            <span class="urdu">نقصان</span>
+                        </button>
+                    </div>
+
+                    <div id="stockList" class="stock-list">
+                        <p class="empty-state">
+                            <span class="english">No products in stock</span>
+                            <span class="urdu">اسٹاک میں کوئی مصنوعات نہیں</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Screen -->
+            <section id="reportScreen" class="screen">
+                <div class="reports-view">
+                    <div class="reports-header">
+                        <h2 class="screen-title">
+                            <span class="english">Business Reports</span>
+                            <span class="urdu">کاروباری رپورٹس</span>
+                        </h2>
+                        <div class="export-buttons">
+                            <button class="btn-export" data-format="csv" data-type="products">
+                                <span class="english">📊 Export Products</span>
+                                <span class="urdu">📊 مصنوعات برآمد کریں</span>
+                            </button>
+                            <button class="btn-export" data-format="csv" data-type="sales">
+                                <span class="english">📈 Export Sales</span>
+                                <span class="urdu">📈 فروخت برآمد کریں</span>
+                            </button>
+                            <button class="btn-export" data-format="json" data-type="all">
+                                <span class="english">💾 Export All (JSON)</span>
+                                <span class="urdu">💾 سب برآمد کریں (JSON)</span>
+                            </button>
+                            <button class="btn-reset" id="resetDataBtn">
+                                <span class="english">🔄 Reset All Data</span>
+                                <span class="urdu">🔄 تمام ڈیٹا ری سیٹ کریں</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <div class="report-label">
+                                <span class="english">Total Invested</span>
+                                <span class="urdu">کل سرمایہ کاری</span>
+                            </div>
+                            <div class="report-value" id="totalInvested">Rs 0</div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-label">
+                                <span class="english">Total Earned</span>
+                                <span class="urdu">کل آمدنی</span>
+                            </div>
+                            <div class="report-value" id="totalEarned">Rs 0</div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-label">
+                                <span class="english">Net Profit/Loss</span>
+                                <span class="urdu">خالص منافع/نقصان</span>
+                            </div>
+                            <div class="report-value" id="netProfitLoss">Rs 0</div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-label">
+                                <span class="english">Items Sold</span>
+                                <span class="urdu">فروخت ہونے والے آئٹمز</span>
+                            </div>
+                            <div class="report-value" id="itemsSold">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Summary -->
+                    <div class="weekly-summary">
+                        <h3 class="section-title">
+                            <span class="english">Last 7 Days Summary</span>
+                            <span class="urdu">پچھلے 7 دنوں کا خلاصہ</span>
+                        </h3>
+                        <div id="weeklySummary" class="weekly-summary-list">
+                            <!-- Weekly data will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="chart-container">
+                        <h3 class="chart-title">
+                            <span class="english">Profit by Product</span>
+                            <span class="urdu">مصنوعات کے مطابق منافع</span>
+                        </h3>
+                        <canvas id="profitChart"></canvas>
+                    </div>
+
+                    <!-- AI Analysis -->
+                    <div class="ai-analysis">
+                        <h3 class="analysis-title">
+                            <span class="english">AI Business Analysis</span>
+                            <span class="urdu">AI کاروباری تجزیہ</span>
+                        </h3>
+                        <div id="aiAnalysis" class="analysis-content">
+                            <p>
+                                <span class="english">Add products and make sales to see AI analysis</span>
+                                <span class="urdu">AI تجزیہ دیکھنے کے لیے مصنوعات شامل کریں اور فروخت کریں</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Product Modal -->
+        <div id="editModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">
+                        <span class="english">Edit Product</span>
+                        <span class="urdu">مصنوعات ترمیم کریں</span>
+                    </h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <form id="editProductForm">
+                    <input type="hidden" id="editProductId">
+                    <div class="form-group">
+                        <label>
+                            <span class="english">Product Name</span>
+                            <span class="urdu">مصنوعات کا نام</span>
+                        </label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="english">Category</span>
+                            <span class="urdu">زمرہ</span>
+                        </label>
+                        <select id="editProductCategory" required>
+                            <option value="General">General</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Food">Food</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Home">Home</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <span class="english">Buy Price (Rs)</span>
+                                <span class="urdu">خرید قیمت (Rs)</span>
+                            </label>
+                            <input type="number" id="editBuyPrice" required min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <span class="english">Sell Price (Rs)</span>
+                                <span class="urdu">فروخت قیمت (Rs)</span>
+                            </label>
+                            <input type="number" id="editSellPrice" required min="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="english">Quantity</span>
+                            <span class="urdu">مقدار</span>
+                        </label>
+                        <input type="number" id="editQuantity" required min="0">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelEdit">
+                            <span class="english">Cancel</span>
+                            <span class="urdu">منسوخ کریں</span>
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="english">Save Changes</span>
+                            <span class="urdu">تبدیلیاں محفوظ کریں</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirmModal" class="modal hidden">
+            <div class="modal-content modal-small">
+                <div class="modal-header">
+                    <h3 class="modal-title">
+                        <span class="english">Confirm Action</span>
+                        <span class="urdu">کارروائی کی تصدیق کریں</span>
+                    </h3>
+                    <button class="modal-close" id="closeConfirmModal">×</button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage" class="confirm-message"></p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancelConfirm">
+                        <span class="english">Cancel</span>
+                        <span class="urdu">منسوخ کریں</span>
+                    </button>
+                    <button class="btn btn-danger" id="confirmAction">
+                        <span class="english">Confirm</span>
+                        <span class="urdu">تصدیق کریں</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal hidden">
+            <div class="modal-content modal-small">
+                <div class="modal-header">
+                    <h3 class="modal-title">
+                        <span class="english">Delete Product</span>
+                        <span class="urdu">مصنوعات حذف کریں</span>
+                    </h3>
+                    <button class="modal-close" id="closeDeleteModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="delete-message">
+                        <span class="english">Are you sure you want to delete this product? This action cannot be undone.</span>
+                        <span class="urdu">کیا آپ واقعی یہ مصنوعات حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں کیا جا سکتا۔</span>
+                    </p>
+                    <p class="delete-product-name" id="deleteProductName"></p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelDelete">
+                        <span class="english">Cancel</span>
+                        <span class="urdu">منسوخ کریں</span>
+                    </button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">
+                        <span class="english">Delete</span>
+                        <span class="urdu">حذف کریں</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="homeScreen">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">
+                    <span class="english">Home</span>
+                    <span class="urdu">ہوم</span>
+                </span>
+            </button>
+            <button class="nav-item" data-screen="addScreen">
+                <span class="nav-icon">➕</span>
+                <span class="nav-label">
+                    <span class="english">Add</span>
+                    <span class="urdu">شامل کریں</span>
+                </span>
+            </button>
+            <button class="nav-item" data-screen="stockScreen">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">
+                    <span class="english">Stock</span>
+                    <span class="urdu">اسٹاک</span>
+                </span>
+            </button>
+            <button class="nav-item" data-screen="reportScreen">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">
+                    <span class="english">Report</span>
+                    <span class="urdu">رپورٹ</span>
+                </span>
+            </button>
+        </nav>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="ai-advisor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
